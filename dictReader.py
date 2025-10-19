@@ -23,18 +23,33 @@ def findTotal():
 def findCreditsAverage():
     for curso in dictArray:
         creditos = curso.get('creditos')
-        print(creditos)
+        nombrecurso = curso.get('nombre_curso')
+        print(f"El curso de {nombrecurso} tiene {creditos} créditos.")
 
 def listaSinRequisitos():
     for curso in dictArray:
-        if curso["id_prerrequisitos"] == 0:
-            noReqArray.append(curso)
-    print(noReqArray)
+        nombrecurso = curso.get('nombre_curso')
+        if curso["id_prerrequisitos"] == "0":
+            noReqArray.append(nombrecurso)
+    print('-----Cursos sin prerrequisitos-----') 
+    for nombrecurso in noReqArray:
+        print(nombrecurso)
+
+def Promedio():
+    totalcreditos=0
+    for curso in dictArray:
+        totalcreditos += int(curso.get('creditos'))
+    promedio = totalcreditos/len(dictArray)
+    print(f"El promedio de creditos es: {promedio}")
+
 
 readFile()
+
 
 totalCursos = findTotal()
 
 findCreditsAverage()
+
+Promedio()
 
 listaSinRequisitos()
